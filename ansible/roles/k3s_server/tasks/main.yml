@@ -405,8 +405,7 @@
 
     - name: Configure kubectl alias and completion
       ansible.builtin.blockinfile:
-        path: ~/.bashrc
+        path: ~{{ ansible_user }}/.bashrc
         block: |
           alias k=kubectl
           complete -o default -F __start_kubectl k
-        marker: "# {mark} ANSIBLE MANAGED KUBECTL ALIAS"
