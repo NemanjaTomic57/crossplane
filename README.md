@@ -12,4 +12,6 @@ In this lab, I will learn:
 
 ## Technology
 
-The lab uses virtual machines based on KVM to create the Kubernetes cluster. The cluster creation and configuration is performed with K3s and Ansible. The environment is largely automated with scripts and reusable as a general Kubernetes environment, not only for Crossplane.
+The lab uses virtual machines based on KVM on libvirt, to create the virtual machines for the Kubernetes cluster. The operating system is RockyLinux10.
+
+The cluster creation and configuration itself is performed with K3s and Ansible. The environment is fully automated with scripts starting from the base image for RockyLinux10.
