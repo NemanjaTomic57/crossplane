@@ -2,6 +2,8 @@
 
 inventory="$(dirname "$0")/../ansible/inventory.yaml"
 
+cp "$inventory.template" "$inventory"
+
 octets=""
 for i in {1..6}; do
   ip=$(sudo virsh domifaddr "rocky10-k3s-${i}" | awk '$3 == "ipv4" {print $4}')
@@ -11,13 +13,8 @@ for i in {1..6}; do
     exit 1
   fi
 
-  ip=${ip%/*}              # strip /24
-  octets="$octets ${ip##*.}"  # keep only the last octet
-done
+  octet="${ip%/*}"
+  octet="${octet##*.}"
 
-awk -v octets="$octets" '
-  BEGIN { split(octets, o, " "); n = 1 }
-  $1 ~ /^172\.16\.99\.[0-9x]+:$/ && n in o { sub(/[0-9x]+:$/, o[n] ":"); n++ }
-  { print }
-' "$inventory" > "$inventory.tmp"
-mv "$inventory.tmp" "$inventory"
+  sed -i "s/<IP_ADDRESS_VM_${i}>/${octet}/g" "$inventory"
+done
